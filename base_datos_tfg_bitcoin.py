@@ -135,7 +135,7 @@ def build_cleaning_table(dataset: pd.DataFrame) -> pd.DataFrame:
         ["Homogeneización temporal", "Las series financieras diarias se transformaron a frecuencia mensual tomando el último cierre disponible de cada mes."],
         ["Estandarización de fechas", "Todas las fechas se convirtieron al inicio del mes para poder integrar las series mediante una clave temporal común."],
         ["Integración de datos", "Las series se unieron en un único dataset utilizando la fecha mensual como índice común."],
-        ["Orden cronológico", "El dataset se ordenó de forma ascendente desde enero de 2016 hasta abril de 2026."],
+        ["Orden cronológico", "El dataset se ordenó de forma ascendente desde enero de 2016 hasta febrero de 2026."],
         ["Duplicados", f"Número de fechas duplicadas tras la integración: {dataset.index.duplicated().sum()}"],
         ["Valores nulos", "Los nulos de variables calculadas al inicio de la muestra se mantienen cuando son consecuencia natural de la fórmula, por ejemplo rentabilidades o variaciones interanuales."],
         ["Rentabilidades", "Las rentabilidades de Bitcoin, S&P 500 y oro se calcularon mediante diferencias logarítmicas mensuales."],
@@ -169,7 +169,7 @@ dataset = dataset.sort_index()
 dataset = dataset[~dataset.index.duplicated(keep="first")]
 
 # Mantener solo el rango temporal de análisis
-dataset = dataset.loc[pd.Timestamp(START_DATE):pd.Timestamp("2026-04-01")]
+dataset = dataset.loc[pd.Timestamp(START_DATE):pd.Timestamp("2026-02-01")]
 
 
 # ============================================================
@@ -183,8 +183,8 @@ dataset["gold_return"] = np.log(dataset["gold_usd"] / dataset["gold_usd"].shift(
 
 # Cambios y variaciones macroeconómicas
 dataset["fed_funds_change"] = dataset["fed_funds_rate"].diff()
-dataset["inflation_yoy"] = dataset["cpi_index"].pct_change(12)
-dataset["m2_growth_yoy"] = dataset["m2_money_stock"].pct_change(12)
+dataset["inflation_yoy"] = dataset["cpi_index"].pct_change(12, fill_method=None)
+dataset["m2_growth_yoy"] = dataset["m2_money_stock"].pct_change(12, fill_method=None)
 
 # Dummy de halvings
 dataset = add_halving_window(dataset)

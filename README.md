@@ -1,41 +1,27 @@
-# tfg-bitcoin
-Código utilizado para la construcción y limpieza de la base de datos del TFG sobre los determinantes del precio de Bitcoin
+# Análisis multifactorial de los determinantes del precio de Bitcoin
 
-Este repositorio contiene el código utilizado para construir la base de datos del Trabajo de Fin de Grado sobre los determinantes del precio de Bitcoin.
-
-El archivo principal es `base_de_datos_tfg_btc.py`, donde se realiza el proceso de extracción, limpieza, transformación e integración de los datos.
+Trabajo de Fin de Grado en Business Analytics. Universidad Francisco de Vitoria.
 
 ## Objetivo
 
-El objetivo del código es generar una base de datos mensual que combine variables financieras, macroeconómicas y propias del ecosistema Bitcoin, con el fin de analizar qué factores pueden influir en el comportamiento del precio de Bitcoin.
+Estudiar la relación entre la rentabilidad mensual de Bitcoin, los mercados financieros tradicionales y los indicadores macroeconómicos de Estados Unidos. El periodo analizado comprende enero de 2016 a febrero de 2026 (122 meses).
 
-## Fuentes de datos
+## Fuentes
 
-Las variables financieras, como Bitcoin, S&P 500 y oro, se obtienen a través de Yahoo Finance mediante la librería `yfinance`.
+- Yahoo Finance: Bitcoin (BTC-USD), S&P 500 (^GSPC) y futuros del oro (GC=F).
+- FRED: tipos de interés (FEDFUNDS), IPC (CPIAUCSL) y oferta monetaria (M2SL).
+- Fechas históricas de los halvings de Bitcoin.
 
-Las variables macroeconómicas, como los tipos de interés, el índice de precios al consumo y la oferta monetaria M2, se obtienen desde FRED.
+## Código disponible
 
-La variable de halving se construye manualmente a partir de las fechas históricas de los halvings de Bitcoin.
-
-## Proceso realizado
-
-El código realiza los siguientes pasos:
-
-1. Descarga las series originales desde sus fuentes.
-2. Transforma las variables financieras a frecuencia mensual.
-3. Integra todas las series usando la fecha como clave común.
-4. Limpia la base revisando fechas, duplicados y valores ausentes.
-5. Crea variables derivadas como rentabilidades, inflación interanual, crecimiento de M2, variación de tipos y volatilidad móvil de Bitcoin.
-6. Exporta el resultado final a un archivo Excel.
-
-## Archivos del repositorio
-
-- `base_de_datos_tfg_btc.py`: código principal para generar la base de datos.
-- `requirements_tfg_bitcoin.txt`: librerías necesarias para ejecutar el código.
+- `base_datos_tfg_bitcoin.py`: extracción, integración y transformación de las series mensuales. Genera un Excel con la base y tablas auxiliares. Las fuentes pueden revisar sus datos históricos, por lo que una nueva descarga puede diferir de la base utilizada en la memoria.
+- `requirements_tfg_bitcoin.txt`: dependencias de Python para la ingeniería y el análisis del dato.
 
 ## Ejecución
 
-Para instalar las librerías necesarias:
-
 ```bash
 pip install -r requirements_tfg_bitcoin.txt
+python base_datos_tfg_bitcoin.py
+```
+
+La metodología de análisis de la entrega incluye estadística descriptiva, diagnóstico de series temporales, correlaciones móviles, análisis de eventos, regresión lineal múltiple y Random Forest con validación cronológica. El cuaderno de análisis y el Excel de la entrega deben utilizarse conjuntamente para reproducir los resultados de la memoria.

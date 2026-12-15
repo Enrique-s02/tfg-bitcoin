@@ -3,3 +3,8 @@ numpy
 yfinance
 pandas-datareader
 openpyxl
+matplotlib
+scipy
+statsmodels
+scikit-learn
+jupyter
